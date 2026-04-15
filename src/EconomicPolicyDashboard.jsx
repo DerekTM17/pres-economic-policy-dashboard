@@ -1422,10 +1422,11 @@ const SOURCES = [
 
 // ─── Era-shaded chart wrapper ───
 function EraChart({ data, dataKey, label, unit, color, domain, tickFormat, height = 280 }) {
+  const maxYear = Math.max(...data.map(d => d.year));
   const eraShades = [
     { x1: 2008, x2: 2017, fill: C.obama, label: "Obama", opacity: 0.08 },
     { x1: 2017, x2: 2021, fill: C.trump, label: "Trump", opacity: 0.08 },
-    { x1: 2021, x2: 2025, fill: C.biden, label: "Biden", opacity: 0.15 },
+    { x1: 2021, x2: maxYear, fill: C.biden, label: "Biden", opacity: 0.15 },
   ];
 
   return (
@@ -1573,7 +1574,7 @@ function FullPicture() {
         <FadeIn delay={0.12}>
           <div style={{ background: "#fff", borderRadius: 14, padding: "1.25rem", border: `1px solid ${C.slateLight}`, marginBottom: 16 }}>
             <EraChart data={UNINSURED_DATA} dataKey="rate" label="Uninsured Rate: 2008–2025"
-              unit="%" color="#10B981" domain={[5, 18]} />
+              unit="%" color="#10B981" domain={[5, 16]} />
             <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: "0.72rem", color: C.slateMid, lineHeight: 1.4, marginTop: -8 }}>
               Source: Census Bureau CPS ASEC, KFF analysis. ACA major provisions took effect 2014. Enhanced subsidies (IRA) drove 2023 all-time low. 2025 estimate reflects subsidy expiration.
             </div>
