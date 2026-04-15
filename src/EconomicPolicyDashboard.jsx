@@ -1423,9 +1423,9 @@ const SOURCES = [
 // ─── Era-shaded chart wrapper ───
 function EraChart({ data, dataKey, label, unit, color, domain, tickFormat, height = 280 }) {
   const eraShades = [
-    { x1: 2008.5, x2: 2017, fill: C.obama, label: "Obama", opacity: 0.08 },
+    { x1: 2008, x2: 2017, fill: C.obama, label: "Obama", opacity: 0.08 },
     { x1: 2017, x2: 2021, fill: C.trump, label: "Trump", opacity: 0.08 },
-    { x1: 2021, x2: 2025.5, fill: C.biden, label: "Biden", opacity: 0.18 },
+    { x1: 2021, x2: 2025, fill: C.biden, label: "Biden", opacity: 0.15 },
   ];
 
   return (
@@ -1437,16 +1437,16 @@ function EraChart({ data, dataKey, label, unit, color, domain, tickFormat, heigh
         {label}
       </div>
       <ResponsiveContainer width="100%" height={height}>
-        <AreaChart data={data} margin={{ top: 10, right: 10, left: 5, bottom: 5 }}>
+        <AreaChart data={data} margin={{ top: 10, right: 10, left: 15, bottom: 5 }}>
           {eraShades.map(e => (
             <ReferenceArea key={e.label} x1={e.x1} x2={e.x2} fill={e.fill} fillOpacity={e.opacity} />
           ))}
           <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
-          <XAxis dataKey="year" tick={{ fontFamily: "'DM Sans', sans-serif", fontSize: 11, fill: C.slate }} axisLine={{ stroke: "#CBD5E1" }} tickLine={false} />
+          <XAxis dataKey="year" type="number" domain={["dataMin", "dataMax"]} tick={{ fontFamily: "'DM Sans', sans-serif", fontSize: 11, fill: C.slate }} axisLine={{ stroke: "#CBD5E1" }} tickLine={false} />
           <YAxis
             domain={domain || ["auto", "auto"]}
             tick={{ fontFamily: "'DM Sans', sans-serif", fontSize: 11, fill: C.slate }}
-            axisLine={false} tickLine={false}
+            axisLine={false} tickLine={false} width={50}
             tickFormatter={tickFormat || (v => `${v}${unit || ""}`)}
           />
           <Tooltip
